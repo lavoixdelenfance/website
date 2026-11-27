@@ -13,12 +13,10 @@ const { blok } = Astro.props
       {
         blok.steps?.map((step, index) => (
           <div class="lg:px-8" data-aos="fade-donw" data-aos-duration={1000 + index * 500}>
-            <div class="flex items-center text-accent gap-3">
-              <span>{index + 1}.</span>
-              <dt class="text-lg font-medium tracking-tight text-base-content">
-                <Heading tag={blok.tag} class="text-lg md:text-xl font-medium" content={step.title} />
-              </dt>
-            </div>
+            <dt class="flex items-center gap-3 text-lg font-medium tracking-tight text-base-content">
+              <span class="text-accent">{index + 1}.</span>
+              <Heading tag={blok.tag} class="text-lg md:text-xl font-medium" content={step.title} />
+            </dt>
             <dd class="mt-2 font-medium text-base-content">
               <RichText content={step.content} />
             </dd>
